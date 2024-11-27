@@ -316,10 +316,23 @@ class PelaporanController extends Controller
         return view('admin.pelaporan.index', compact('laporans', 'tahun', 'month', 'year', 'jenisKejadian'));
     }
 
-    // Show the form for creating a new pelaporan
+    public function button_perkejadian()
+    {
+        $laporans = Pelaporan::all()->map(function ($laporan) {
+            $laporan->laporan_masuk = Carbon::parse($laporan->laporan_masuk)->format('H:i');
+            $laporan->berangkat = Carbon::parse($laporan->berangkat)->format('H:i');
+            $laporan->tiba = Carbon::parse($laporan->tiba)->format('H:i');
+            $laporan->selesai = Carbon::parse($laporan->selesai)->format('H:i');
+            return $laporan;
+        });
+
+        return view('admin.pelaporan.button_perkejadian', compact('laporans'));
+    }
+
     public function create()
     {
-        return view('pelaporan.create');
+        $personnels = Personil::all();
+        return view('admin.pelaporan.create', compact('personnels'));
     }
 
     // Store a newly created pelaporan in storage
@@ -354,10 +367,25 @@ class PelaporanController extends Controller
         $responTime = Carbon::parse($request->penanganan)->diffInMinutes(Carbon::parse($request->laporan_masuk));
 
         // Handle file upload for 'dokumentasi'
+        // $dokumentasiPath = null;
+        // if ($request->hasFile('dokumentasi')) {
+        //     $dokumentasiPath = $request->file('dokumentasi')->store('dokumentasi');
+        // }
+
         $dokumentasiPath = null;
+
         if ($request->hasFile('dokumentasi')) {
-            $dokumentasiPath = $request->file('dokumentasi')->store('dokumentasi');
+            // Simpan file ke folder 'public/dokumentasi' di dalam storage
+            $dokumentasiPath = $request->file('dokumentasi')->store('dokumentasi', 'public');
         }
+
+
+        // $dokumentasiPath = null;
+        // if ($request->hasFile('dokumentasi')) {
+        //     $file = $request->file('dokumentasi');
+        //     $path = $file->store('uploads/dokumentasi', 'public');
+        //     // $laporan->dokumentasi = $path;
+        //  }
 
         // Save the report data
         Pelaporan::create([
@@ -384,8 +412,8 @@ class PelaporanController extends Controller
             'personil' => json_encode($request->personil), // Encode array to JSON for storage
             'dokumentasi' => $dokumentasiPath,
         ]);
-
-        return redirect()->route('pelaporan.index')->with('success', 'Data pelaporan berhasil disimpan.');
+        // dd($request);
+        return redirect()->route('Pelaporan.index')->with('success', 'Data pelaporan berhasil disimpan.');
     }
 
     // Show the form for editing the specified pelaporan

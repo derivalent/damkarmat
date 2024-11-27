@@ -21,7 +21,7 @@ class CreatePelaporanTable extends Migration
             $table->string('lokasi')->nullable();
             $table->string('pelapor')->nullable();
             $table->string('NIK')->nullable();
-            $table->enum('jenis_kelamin', ['laki-laki', 'wanita'])->nullable();
+            $table->enum('jenis_kelamin', ['laki-laki', 'perempuan'])->nullable();
             $table->string('pemilik')->nullable();
             $table->text('penyebab')->nullable();
             $table->text('kerugian')->nullable();

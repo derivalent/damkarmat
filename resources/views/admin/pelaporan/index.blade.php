@@ -141,7 +141,7 @@
                                 @foreach ($laporans as $laporan)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $laporan->kejadian }}</td>
+                                        <td>{{ $laporan->objek_kejadian }}</td>
                                         <td>{{ $laporan->jenis_kejadian }}</td>
                                         <td>{{ \Carbon\Carbon::parse($laporan->hari_kejadian)->translatedFormat('d F Y') }}
                                         </td>
@@ -204,7 +204,7 @@
                                                                 </div>
                                                                 <div class="col-8">
                                                                     <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->kejadian }}</span>
+                                                                        &nbsp;{{ $laporan->objek_kejadian }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
@@ -302,7 +302,7 @@
                                                                     <span class="detail-value">: &nbsp;Tidak ada data diri tersedia</span>
                                                                 @endif --}}
                                                                     <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->data_diri }}</span>
+                                                                        &nbsp;{{ $laporan->NIK }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
