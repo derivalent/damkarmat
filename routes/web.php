@@ -26,10 +26,16 @@ use App\Http\Controllers\DokumentasiController;
 */
 
 //public
+// Route::get('/', function () {
+//     // return view('welcome');
+//     return view('public/dashboard');
+// });
+
+// Saat akses http://127.0.0.1:8000/ langsung redirect ke dashboard
 Route::get('/', function () {
-    // return view('welcome');
-    return view('public/dashboard');
+    return redirect()->route('Dashboard_public');
 });
+
 
 // Route::get('/dashboard', function () {
 //  return view('public/dashboard');
