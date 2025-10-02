@@ -201,7 +201,7 @@
                 <div class="col-xl-6">
                     <div class="card mb-4">
                         {{-- grafik --}}
-                        {{-- <form method="POST" action="{{ route('public.selectYear') }}" class="mb-3">
+                        <form method="POST" action="{{ route('public.selectYear') }}" class="mb-3">
                             @csrf
                             <div class="form-group">
                                 <label for="yearSelect">Pilih Data Penanganan Perbulan:</label>
@@ -214,7 +214,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </form> --}}
+                        </form>
 
                     </div>
 
@@ -309,8 +309,117 @@
         });
     </script>
 
+<script>
+    const labels = @json($labels);
+    const kebakaranData = @json($kebakaranData);
+    const nonKebakaranData = @json($nonKebakaranData);
+    const yearlyLabels = @json($yearlyLabels);
+    const yearlyKebakaranData = @json($yearlyKebakaranData).map(Math.round); // pastikan integer
+    const yearlyNonKebakaranData = @json($yearlyNonKebakaranData).map(Math.round); // pastikan integer
 
-    {{-- //ini tampilan grafik kejadian bulanan --}}
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('myAreaChart').getContext('2d');
+        const myAreaChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Kejadian Kebakaran',
+                        data: kebakaranData,
+                        borderColor: 'rgba(255, 0, 0, 1)',
+                        backgroundColor: 'rgba(255, 0, 0, 0.2)',
+                        fill: true
+                    },
+                    {
+                        label: 'Kejadian Non-Kebakaran',
+                        data: nonKebakaranData,
+                        borderColor: 'rgba(0, 0, 255, 1)',
+                        backgroundColor: 'rgba(0, 0, 255, 0.2)',
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Tahun Ini'
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1, // biar angka bulat
+                            callback: function(value) {
+                                return Math.round(value);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+
+    // Yearly Bar Chart
+    const ctxBar = document.getElementById('myYearlyBarChart').getContext('2d');
+    const myYearlyBarChart = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: yearlyLabels,
+            datasets: [
+                {
+                    label: 'Kebakaran',
+                    data: yearlyKebakaranData,
+                    backgroundColor: 'rgba(255, 0, 0, 0.6)',
+                },
+                {
+                    label: 'Non-Kebakaran',
+                    data: yearlyNonKebakaranData,
+                    backgroundColor: 'rgba(0, 0, 255, 0.6)',
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Per Tahun'
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,
+                        callback: function(value) {
+                            return Math.round(value);
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+
+
+    {{-- //ini tampilan grafik kejadian bulanan 2024 dulu sebelum dibenerin sama sekali --}}
     {{-- <script>
         const labels = @json($labels);
         const kebakaranData = @json($kebakaranData);

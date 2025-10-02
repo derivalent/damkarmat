@@ -65,7 +65,7 @@
                     <div class="card-body"><canvas id="myBarChart" width="100%" height="40"></canvas></div> --}}
                             <div class="card-header">
                                 <i class="fas fa-chart-bar me-1"></i>
-                                Yearly Bar Chart Example
+                                <b> Penanganan Kebakaran dan Penyelamatan Pertahun </b>
                             </div>
                             <div class="card-body">
                                 <canvas id="myYearlyBarChart" width="100%" height="40"></canvas>
@@ -211,6 +211,7 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>Tamu</th>
                                     <th>Audience</th>
                                     <th>Hari</th>
                                     <th>Jam</th>
@@ -222,6 +223,7 @@
                                 @foreach ($belajars as $belajar)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $belajar->tamu }}</td>
                                         <td>{{ $belajar->audience }}</td>
                                         <td>{{ $belajar->hari }}</td>
                                         <td>{{ $belajar->jam }}</td>
@@ -301,7 +303,8 @@
                             <i class="fas fa-chart-area me-1"></i>
                             <b> Penanganan Kebakaran dan Penyelamatan Perbulan </b>
                         </div>
-                        <div class="card-body"><canvas id="myAreaChart" width="100%" height="40"></canvas></div>
+                        <div class="card-body">
+                            <canvas id="myAreaChart" width="100%" height="40"></canvas></div>
                     </div>
                 </div>
                 <div class="col-xl-6">
@@ -401,6 +404,215 @@
     </main>
 
     <!-- JavaScript for Chart.js -->
+    <script>
+        const labels = @json($labels); // bulan
+        const kebakaranData = @json($kebakaranData); // data bulanan sudah integer dari controller
+        const nonKebakaranData = @json($nonKebakaranData); // data bulanan sudah integer dari controller
+        const yearlyLabels = @json($yearlyLabels); // tahun
+        const yearlyKebakaranData = @json($yearlyKebakaranData).map(Math.round); // pastikan integer
+        const yearlyNonKebakaranData = @json($yearlyNonKebakaranData).map(Math.round); // pastikan integer
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // === Monthly Line Chart ===
+            const ctxArea = document.getElementById('myAreaChart').getContext('2d');
+            const myAreaChart = new Chart(ctxArea, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Kebakaran',
+                            data: kebakaranData,
+                            borderColor: 'rgba(255, 0, 0, 1)',
+                            backgroundColor: 'rgba(255, 0, 0, 0.2)',
+                            fill: true
+                        },
+                        {
+                            label: 'Non-Kebakaran',
+                            data: nonKebakaranData,
+                            borderColor: 'rgba(0, 0, 255, 1)',
+                            backgroundColor: 'rgba(0, 0, 255, 0.2)',
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Tahun ' + @json($year)
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1, // angka bulat
+                                callback: function(value) {
+                                    return Math.round(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // === Yearly Bar Chart ===
+            const ctxBar = document.getElementById('myYearlyBarChart').getContext('2d');
+            const myYearlyBarChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: yearlyLabels,
+                    datasets: [
+                        {
+                            label: 'Kebakaran',
+                            data: yearlyKebakaranData,
+                            backgroundColor: 'rgba(255, 0, 0, 0.6)',
+                        },
+                        {
+                            label: 'Non-Kebakaran',
+                            data: yearlyNonKebakaranData,
+                            backgroundColor: 'rgba(0, 0, 255, 0.6)',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Per Tahun'
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1, // angka bulat
+                                callback: function(value) {
+                                    return Math.round(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+    {{-- ini bisa kok tapi pada grafik bulanan masih desimal --}}
+        {{-- <script>
+        const labels = @json($labels);
+        const kebakaranData = @json($kebakaranData).map(Math.round);
+        const nonKebakaranData = @json($nonKebakaranData).map(Math.round);
+        const yearlyLabels = @json($yearlyLabels);
+        const yearlyKebakaranData = @json($yearlyKebakaranData).map(Math.round);
+        const yearlyNonKebakaranData = @json($yearlyNonKebakaranData).map(Math.round);
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Monthly Area Chart
+            const ctxArea = document.getElementById('myAreaChart').getContext('2d');
+            const myAreaChart = new Chart(ctxArea, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Kejadian Kebakaran',
+                            data: kebakaranData,
+                            borderColor: 'rgba(255, 0, 0, 1)',
+                            backgroundColor: 'rgba(255, 0, 0, 0.2)',
+                            fill: true
+                        },
+                        {
+                            label: 'Kejadian Non-Kebakaran',
+                            data: nonKebakaranData,
+                            borderColor: 'rgba(0, 0, 255, 1)',
+                            backgroundColor: 'rgba(0, 0, 255, 0.2)',
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Tahun Ini'
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    return Math.round(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        // });
+
+            // Yearly Bar Chart
+            const ctxBar = document.getElementById('myYearlyBarChart').getContext('2d');
+            const myYearlyBarChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: yearlyLabels,
+                    datasets: [
+                        {
+                            label: 'Kejadian Kebakaran',
+                            data: yearlyKebakaranData,
+                            backgroundColor: 'rgba(255, 0, 0, 0.6)',
+                        },
+                        {
+                            label: 'Kejadian Non-Kebakaran',
+                            data: yearlyNonKebakaranData,
+                            backgroundColor: 'rgba(0, 0, 255, 0.6)',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: 'Grafik Kejadian Kebakaran dan Non-Kebakaran Per Tahun'
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true },
+                        y: {
+
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    return Math.round(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script> --}}
+
+
+    {{-- ini awal yang kebaca cuma kebakarannya aja karena masih penyelamatan bukan non-kebakaran
     <script>
         const labels = @json($labels);
         const kebakaranData = @json($kebakaranData).map(Math.round); // Ubah ke integer
@@ -506,6 +718,6 @@
                 }
             });
         });
-    </script>
+    </script> --}}
 
 @endsection

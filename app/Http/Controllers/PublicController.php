@@ -11,6 +11,7 @@ use App\Models\Tahun;
 class PublicController extends Controller
 {
 
+//Yang ini salah total
 // public function dashboard_public()
 // {
 //     $berita = Berita::all(); // Fetch all berita records
@@ -59,61 +60,128 @@ class PublicController extends Controller
 //     return view('public.dashboard', compact('berita', 'labels', 'kebakaranData', 'penyelamatanData'));
 // }
 
+
+//ini percobaan bisa tapi datanya masih penyelamatan buka non-kebakaran
+    // public function dashboard_public(Request $request)
+    // {
+    //     // Get berita data sorted by 'created_at' in descending order
+    //     $berita = Berita::orderBy('created_at', 'desc')->get();
+
+    //     // Get the current year or the year passed from the request
+    //     $year = $request->input('year', Carbon::now()->year); // Default to current year
+
+    //     // Query for kebakaran and penyelamatan counts grouped by month
+    //     $data = Pelaporan::selectRaw('MONTH(hari_kejadian) as month,
+    //                                    SUM(CASE WHEN jenis_kejadian = "kebakaran" THEN 1 ELSE 0 END) as kebakaran_count,
+    //                                    SUM(CASE WHEN jenis_kejadian = "penyelamatan" THEN 1 ELSE 0 END) as penyelamatan_count')
+    //         ->whereYear('hari_kejadian', $year)
+    //         ->groupBy('month')
+    //         ->orderBy('month')
+    //         ->get();
+
+    //     // Prepare data for the chart
+    //     $labels = [];
+    //     $kebakaranData = [];
+    //     $penyelamatanData = [];
+
+    //     // Fill the data arrays
+    //     foreach ($data as $monthData) {
+    //         $labels[] = Carbon::create()->month($monthData->month)->format('F'); // Month names
+    //         $kebakaranData[] = $monthData->kebakaran_count;
+    //         $penyelamatanData[] = $monthData->penyelamatan_count;
+    //     }
+
+    //     // Get all available years from the 'tahun' table
+    //     $years = Tahun::pluck('data_tahun')->toArray();
+
+    //     // Prepare yearly data
+    // $yearlyData = [];
+    // foreach ($years as $yearItem) {
+    //     $yearlyCounts = Pelaporan::whereYear('hari_kejadian', $yearItem)
+    //         ->selectRaw('SUM(CASE WHEN jenis_kejadian = "kebakaran" THEN 1 ELSE 0 END) as kebakaran_count,
+    //                      SUM(CASE WHEN jenis_kejadian = "penyelamatan" THEN 1 ELSE 0 END) as penyelamatan_count')
+    //         ->first();
+
+    //     // Check if there's no data, then set counts to zero
+    //     $yearlyData[$yearItem] = [
+    //         'kebakaran_count' => $yearlyCounts ? $yearlyCounts->kebakaran_count : 0,
+    //         'penyelamatan_count' => $yearlyCounts ? $yearlyCounts->penyelamatan_count : 0,
+    //     ];
+    // }
+
+    // // Prepare data for the yearly chart
+    // $yearlyLabels = array_keys($yearlyData);
+    // $yearlyKebakaranData = array_column($yearlyData, 'kebakaran_count');
+    // $yearlyPenyelamatanData = array_column($yearlyData, 'penyelamatan_count');
+
+
+    //     return view('public.dashboard', compact('berita', 'labels', 'kebakaranData', 'penyelamatanData', 'year', 'years', 'yearlyLabels', 'yearlyKebakaranData', 'yearlyPenyelamatanData'));
+    // }
+
     public function dashboard_public(Request $request)
-    {
-        // Get berita data sorted by 'created_at' in descending order
-        $berita = Berita::orderBy('created_at', 'desc')->get();
+{
+    // Get berita data sorted by 'created_at' in descending order
+    $berita = Berita::orderBy('created_at', 'desc')->get();
 
-        // Get the current year or the year passed from the request
-        $year = $request->input('year', Carbon::now()->year); // Default to current year
+    // Get the current year or the year passed from the request
+    $year = $request->input('year', Carbon::now()->year); // Default to current year
 
-        // Query for kebakaran and penyelamatan counts grouped by month
-        $data = Pelaporan::selectRaw('MONTH(hari_kejadian) as month,
-                                       SUM(CASE WHEN jenis_kejadian = "kebakaran" THEN 1 ELSE 0 END) as kebakaran_count,
-                                       SUM(CASE WHEN jenis_kejadian = "penyelamatan" THEN 1 ELSE 0 END) as penyelamatan_count')
-            ->whereYear('hari_kejadian', $year)
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get();
+    // Query for kebakaran and non-kebakaran counts grouped by month
+    $data = Pelaporan::selectRaw('MONTH(hari_kejadian) as month,
+                                   SUM(CASE WHEN jenis_kejadian = "kebakaran" THEN 1 ELSE 0 END) as kebakaran_count,
+                                   SUM(CASE WHEN jenis_kejadian = "non-kebakaran" THEN 1 ELSE 0 END) as nonkebakaran_count')
+        ->whereYear('hari_kejadian', $year)
+        ->groupBy('month')
+        ->orderBy('month')
+        ->get();
 
-        // Prepare data for the chart
-        $labels = [];
-        $kebakaranData = [];
-        $penyelamatanData = [];
+    // Prepare data for the chart
+    $labels = [];
+    $kebakaranData = [];
+    $nonKebakaranData = [];
 
-        // Fill the data arrays
-        foreach ($data as $monthData) {
-            $labels[] = Carbon::create()->month($monthData->month)->format('F'); // Month names
-            $kebakaranData[] = $monthData->kebakaran_count;
-            $penyelamatanData[] = $monthData->penyelamatan_count;
-        }
+    // Fill the data arrays
+    foreach ($data as $monthData) {
+        $labels[] = Carbon::create()->month($monthData->month)->format('F'); // Month names
+        $kebakaranData[] = $monthData->kebakaran_count;
+        $nonKebakaranData[] = $monthData->nonkebakaran_count;
+    }
 
-        // Get all available years from the 'tahun' table
-        $years = Tahun::pluck('data_tahun')->toArray();
+    // Get all available years from the 'tahun' table
+    $years = Tahun::pluck('data_tahun')->toArray();
 
-        // Prepare yearly data
+    // Prepare yearly data
     $yearlyData = [];
     foreach ($years as $yearItem) {
         $yearlyCounts = Pelaporan::whereYear('hari_kejadian', $yearItem)
             ->selectRaw('SUM(CASE WHEN jenis_kejadian = "kebakaran" THEN 1 ELSE 0 END) as kebakaran_count,
-                         SUM(CASE WHEN jenis_kejadian = "penyelamatan" THEN 1 ELSE 0 END) as penyelamatan_count')
+                         SUM(CASE WHEN jenis_kejadian = "non-kebakaran" THEN 1 ELSE 0 END) as nonkebakaran_count')
             ->first();
 
         // Check if there's no data, then set counts to zero
         $yearlyData[$yearItem] = [
             'kebakaran_count' => $yearlyCounts ? $yearlyCounts->kebakaran_count : 0,
-            'penyelamatan_count' => $yearlyCounts ? $yearlyCounts->penyelamatan_count : 0,
+            'nonkebakaran_count' => $yearlyCounts ? $yearlyCounts->nonkebakaran_count : 0,
         ];
     }
 
     // Prepare data for the yearly chart
     $yearlyLabels = array_keys($yearlyData);
     $yearlyKebakaranData = array_column($yearlyData, 'kebakaran_count');
-    $yearlyPenyelamatanData = array_column($yearlyData, 'penyelamatan_count');
+    $yearlyNonKebakaranData = array_column($yearlyData, 'nonkebakaran_count');
 
-
-        return view('public.dashboard', compact('berita', 'labels', 'kebakaranData', 'penyelamatanData', 'year', 'years', 'yearlyLabels', 'yearlyKebakaranData', 'yearlyPenyelamatanData'));
-    }
+    return view('public.dashboard', compact(
+        'berita',
+        'labels',
+        'kebakaranData',
+        'nonKebakaranData',
+        'year',
+        'years',
+        'yearlyLabels',
+        'yearlyKebakaranData',
+        'yearlyNonKebakaranData'
+    ));
+}
 
 
 public function information()
