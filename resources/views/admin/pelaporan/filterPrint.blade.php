@@ -83,7 +83,7 @@
                             <select name="jenis_keadaan" id="jenis-kejadian" class="form-select">
                                 <option value="">-Pilih Jenis Kejadian-</option>
                                 <option value="kebakaran">Kebakaran</option>
-                                <option value="penyelamatan">Penyelamatan</option>
+                                <option value="non-kebakaran">Non-Kebakaran</option>
                             </select>
                         </div>
 

@@ -316,6 +316,73 @@ class PelaporanController extends Controller
         return view('admin.pelaporan.index', compact('laporans', 'tahun', 'month', 'year', 'jenisKejadian'));
     }
 
+    public function kebakaran(Request $request)
+    {
+        $tahun = Tahun::all();
+
+        $month = $request->get('month');
+        $year = $request->get('year');
+        $jenisKejadian = $request->get('jenis_kejadian', 'kebakaran');
+        // $query = Pelaporan::where('jenis_kejadian', 'kebakaran');
+        $query = Pelaporan::query();
+
+        if ($month) {
+            $query->whereMonth('hari_kejadian', $month);
+        }
+
+        if ($year) {
+            $query->whereYear('hari_kejadian', $year);
+        }
+
+        if ($jenisKejadian) {
+            $query->where('jenis_kejadian', $jenisKejadian);
+        }
+
+        $laporans = $query->get()->map(function ($laporan) {
+            $laporan->laporan_masuk = Carbon::parse($laporan->laporan_masuk)->format('H:i');
+            $laporan->berangkat = Carbon::parse($laporan->berangkat)->format('H:i');
+            $laporan->tiba = Carbon::parse($laporan->tiba)->format('H:i');
+            $laporan->selesai = Carbon::parse($laporan->selesai)->format('H:i');
+            return $laporan;
+        });
+
+        return view('admin.pelaporan.index_kebakaran', compact('laporans', 'tahun', 'month', 'year', 'jenisKejadian'));
+    }
+
+    public function non_kebakaran(Request $request)
+    {
+        $tahun = Tahun::all();
+
+        $month = $request->get('month');
+        $year = $request->get('year');
+        $jenisKejadian = $request->get('jenis_kejadian', 'non-kebakaran');
+        // $jenisKejadian = $request->get('jenis_kejadian', 'non-kebakaran');
+
+        $query = Pelaporan::query();
+
+        if ($month) {
+            $query->whereMonth('hari_kejadian', $month);
+        }
+
+        if ($year) {
+            $query->whereYear('hari_kejadian', $year);
+        }
+
+        if ($jenisKejadian) {
+            $query->where('jenis_kejadian', $jenisKejadian);
+        }
+
+        $laporans = $query->get()->map(function ($laporan) {
+            $laporan->laporan_masuk = Carbon::parse($laporan->laporan_masuk)->format('H:i');
+            $laporan->berangkat = Carbon::parse($laporan->berangkat)->format('H:i');
+            $laporan->tiba = Carbon::parse($laporan->tiba)->format('H:i');
+            $laporan->selesai = Carbon::parse($laporan->selesai)->format('H:i');
+            return $laporan;
+        });
+
+        return view('admin.pelaporan.index_non_kebakaran', compact('laporans', 'tahun', 'month', 'year', 'jenisKejadian'));
+    }
+
     public function button_perkejadian()
     {
         $laporans = Pelaporan::all()->map(function ($laporan) {
@@ -416,10 +483,13 @@ class PelaporanController extends Controller
         return redirect()->route('Pelaporan.index')->with('success', 'Data pelaporan berhasil disimpan.');
     }
 
-    // Show the form for editing the specified pelaporan
-    public function edit(Pelaporan $pelaporan)
+    public function edit($id)
     {
-        return view('pelaporan.edit', compact('pelaporan'));
+        $laporan = Pelaporan::findOrFail($id);
+        $personnels = Personil::all();
+        $selectedPersonil = json_decode($laporan->personil, true);
+
+        return view('admin.pelaporan.edit', compact('laporan', 'personnels', 'selectedPersonil'));
     }
 
     // Update the specified pelaporan in storage
@@ -430,10 +500,10 @@ class PelaporanController extends Controller
             'objek_kejadian' => 'required|string|max:255',
             'jenis_kejadian' => 'required|in:kebakaran,non-kebakaran',
             'hari_kejadian' => 'required|date',
-            'laporan_masuk' => 'required|date_format:H:i',
-            'berangkat' => 'required|date_format:H:i',
-            'tiba' => 'required|date_format:H:i',
-            'penanganan' => 'required|date_format:H:i',
+            'laporan_masuk' => 'required|date_format:H:i:s',
+            'berangkat' => 'required|date_format:H:i:s',
+            'tiba' => 'required|date_format:H:i:s',
+            'penanganan' => 'required|date_format:H:i:s',
             'lokasi' => 'nullable|string|max:255',
             'pelapor' => 'nullable|string|max:255',
             'NIK' => 'nullable|string|max:255',
@@ -486,22 +556,147 @@ class PelaporanController extends Controller
             'kendala' => $request->kendala,
             'mobil_dinas' => $request->mobil_dinas,
             'personil' => json_encode($request->personil),
+            // 'dokumentasi' => $dokumentasiPath,
         ]);
 
-        return redirect()->route('pelaporan.index')->with('success', 'Data pelaporan berhasil diperbarui.');
+        return redirect()->route('Pelaporan.index')->with('success', 'Data pelaporan berhasil diperbarui.');
     }
 
     // Remove the specified pelaporan from storage
-    public function destroy(Pelaporan $pelaporan)
+    // public function destroy(Pelaporan $pelaporan)
+    // {
+    //     // Delete dokumentasi file if it exists
+    //     if ($pelaporan->dokumentasi) {
+    //         Storage::delete($pelaporan->dokumentasi);
+    //     }
+
+    //     // Delete the record
+    //     $pelaporan->delete();
+
+    //     return redirect()->route('pelaporan.index')->with('success', 'Data pelaporan berhasil dihapus.');
+    // }
+
+    public function destroy($id)
     {
-        // Delete dokumentasi file if it exists
-        if ($pelaporan->dokumentasi) {
-            Storage::delete($pelaporan->dokumentasi);
-        }
+        $laporan = Pelaporan::findOrFail($id);
+        $laporan->delete();
 
-        // Delete the record
-        $pelaporan->delete();
-
-        return redirect()->route('pelaporan.index')->with('success', 'Data pelaporan berhasil dihapus.');
+        return redirect()->route('Pelaporan.index')->with('success', 'Laporan berhasil dihapus.');
     }
+
+    //buat yang global tampilannya
+    public function filterPrint()
+    {
+        $tahun = Tahun::all();
+        return view('admin.pelaporan.filterPrint', compact('tahun'));
+    }
+
+    public function filterPrint_non_kebakaran()
+    {
+        $tahun = Tahun::all();
+        return view('admin.pelaporan.filterPrint_non_kebakaran', compact('tahun'));
+    }
+
+    public function filterPrint_kebakaran()
+    {
+        $tahun = Tahun::all();
+        return view('admin.pelaporan.filterPrint_kebakaran', compact('tahun'));
+    }
+
+    // ini aslinya kenak kok, bener cuman yang baru ketambahan data
+    // public function print(Request $request)
+    // {
+    //     $month = $request->get('month');
+    //     $year = $request->get('year');
+    //     $jenisKeadaan = $request->get('jenis_keadaan');
+
+    //     $query = Pelaporan::query();
+
+    //     if ($month) {
+    //         $query->whereMonth('created_at', $month);
+    //     }
+
+    //     if ($year) {
+    //         $query->whereYear('created_at', $year);
+    //     }
+
+    //     if ($jenisKeadaan) {
+    //         $query->where('jenis_kejadian', $jenisKeadaan);
+    //     }
+
+    //     $laporans = $query->get()->map(function ($laporan) {
+    //         $laporan->laporan_masuk = Carbon::parse($laporan->laporan_masuk)->format('H:i');
+    //         $laporan->berangkat = Carbon::parse($laporan->berangkat)->format('H:i');
+    //         $laporan->tiba = Carbon::parse($laporan->tiba)->format('H:i');
+    //         $laporan->selesai = Carbon::parse($laporan->selesai)->format('H:i');
+    //         return $laporan;
+    //     });
+
+    //     $pdf = PDF::loadView('admin.pelaporan.print', compact('laporans', 'month', 'year', 'jenisKeadaan'))
+    //         ->setPaper('a2', 'landscape');
+
+    //     return $pdf->download('laporan.pdf');
+    // }
+
+    public function print(Request $request)
+{
+    $month = $request->get('month');
+    $year = $request->get('year');
+    $jenisKeadaan = $request->get('jenis_keadaan');
+
+    $query = Pelaporan::query();
+
+    if ($month) {
+        $query->whereMonth('created_at', $month);
+    }
+
+    if ($year) {
+        $query->whereYear('created_at', $year);
+    }
+
+    if ($jenisKeadaan) {
+        $query->where('jenis_kejadian', $jenisKeadaan);
+    }
+
+    $laporans = $query->get();
+
+    // Perhitungan total dan rata-rata
+    $totalKejadian = $laporans->count();
+
+    $totalResponseTimeInSeconds = $laporans->sum(function ($laporan) {
+        $start = Carbon::parse($laporan->laporan_masuk);
+        $end = Carbon::parse($laporan->penanganan);
+        return $end->diffInSeconds($start);
+    });
+
+    $totalResponseTimeInMinutes = round($totalResponseTimeInSeconds / 60);
+    $totalResponseTimeFormatted = gmdate('H:i', $totalResponseTimeInSeconds);
+
+    $averageResponseTime = $totalKejadian > 0
+        ? gmdate('H:i', $totalResponseTimeInSeconds / $totalKejadian)
+        : '00:00';
+
+    $totalKerugian = $laporans->sum('kerugian');
+    $totalMeninggal = $laporans->sum('meninggal');
+    $totalLukaBerat = $laporans->sum('luka_berat');
+    $totalLukaRingan = $laporans->sum('luka_ringan');
+
+    $pdf = PDF::loadView('admin.pelaporan.print', compact(
+        'laporans',
+        'month',
+        'year',
+        'jenisKeadaan',
+        'totalKejadian',
+        'totalResponseTimeInMinutes',
+        'totalResponseTimeFormatted',
+        'averageResponseTime',
+        'totalKerugian',
+        'totalMeninggal',
+        'totalLukaBerat',
+        'totalLukaRingan'
+    ))->setPaper('a2', 'landscape');
+
+    return $pdf->download('laporan.pdf');
+}
+
 }

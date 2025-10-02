@@ -24,45 +24,26 @@
     </ul>
 </nav> --}}
 
-<nav class="sb-topnav navbar navbar-expand navbar-dark bg-primary">
+{{-- <nav class="sb-topnav navbar navbar-expand navbar-dark bg-primary"> --}}
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-medium-blue">
     <div class="container-fluid">
         <a class="navbar-brand" href="/dashboardadmin">
-            <img src="https://i.postimg.cc/1zzb34Jq/LOGO-DAMKAR.png" alt="logo damkar" width="50px">
-            {{-- <img src="https://i.postimg.cc/jdLB8q6b/logo-kab-Banyuwangi.png" alt="Dinas Pemadam Kebakaran" class="me-2 logo-img-kab">
+
+            <img src="https://i.postimg.cc/jdLB8q6b/logo-kab-Banyuwangi.png" alt="Dinas Pemadam Kebakaran" class="me-2 logo-img-kab">
             <img src="https://i.postimg.cc/1zzb34Jq/logo_damkar_fix.jpg" alt="Dinas Pemadam Kebakaran" class="me-2 logo-img">
-            <img src="https://i.postimg.cc/DzFjK7Gm/redkar.png" alt="Dinas Pemadam Kebakaran" class="me-2 logo-img"> --}}
-            <b>DAMKARMAT BANYUWANGI</b>
+            <img src="https://i.postimg.cc/DzFjK7Gm/redkar.png" alt="Dinas Pemadam Kebakaran" class="me-2 logo-img">
+            <b>DINAS PEMADAM KEBAKARAN DAN PENYELAMATAN BANYUWANGI</b>
         </a>
-        <!-- Sidebar Toggle -->
+
         <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
             <i class="fas fa-bars"></i>
         </button>
-        <!-- Navbar Search -->
-        <!--
-        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-            <div class="input-group">
-                <input class="form-control" type="text" placeholder="cari" aria-label="cari"
-                    aria-describedby="btnNavbarSearch" />
-                <button class="btn btn-primary" id="btnNavbarSearch" type="button">
-                    <i class="fas fa-search"></i>
-                </button>
-            </div>
-        </form>
-        -->
     </div>
-    {{-- <div class="container-fluid"><img src="https://i.postimg.cc/1zzb34Jq/LOGO-DAMKAR.png" alt="logo damkar"
-        width="50px">
 
-    <a class="navbar-brand ps-3" href="/dashboardadmin"><b>DAMKARMAT BANYUWANGI</b></a>
-
-    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
-            class="fas fa-bars"></i></button>
-    </div> --}}
-    <!-- Navbar-->
     <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                 <li><a class="dropdown-item" href="#!">Settings</a></li>
                 <li><a class="dropdown-item" href="#!">Activity Log</a></li>
@@ -72,6 +53,5 @@
                 <li><a class="dropdown-item" href="{{ route('Dashboard_public') }}">Logout</a></li>
             </ul>
         </li>
-    </ul>
+    </ul><br>
 </nav>
-

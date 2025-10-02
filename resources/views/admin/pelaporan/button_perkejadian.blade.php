@@ -12,7 +12,7 @@
                     <div class="card bg-primary text-white mb-4">
                         <div class="card-body"><b>KEJADIAN PENYELAMATAN</b></div>
                         <div class="card-footer d-flex align-items-center justify-content-between">
-                            <a class="small text-white stretched-link" href="{{ route('Pelaporan.penyelamatan') }}">Masuk tambah data penanganan</a>
+                            <a class="small text-white stretched-link" href="{{ route('Pelaporan.non_kebakaran') }}">Masuk tambah data penanganan</a>
                             <div class="small text-white"><i class="fas fa-angle-right"></i></div>
                         </div>
                     </div>

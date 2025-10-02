@@ -475,6 +475,32 @@ legend + * {
     }
 } */
 
+.bg-medium-blue {
+    background-color: #0000CD;
+    /* Medium blue */
+}
+
+.navbar-brand .logo-img {
+    width: 15vw;
+    /* Ukuran gambar responsif */
+    max-width: 50px;
+    /* Batasan maksimum ukuran gambar */
+    height: auto;
+    /* Menjaga proporsi gambar */
+    margin-right: 10px;
+    /* Menambahkan jarak antara gambar dan teks */
+}
+
+.navbar-brand .logo-img-kab {
+    width: 15vw;
+    /* Ukuran gambar responsif */
+    max-width: 40px;
+    /* Batasan maksimum ukuran gambar */
+    height: auto;
+    /* Menjaga proporsi gambar */
+    margin-right: 10px;
+    /* Menambahkan jarak antara gambar dan teks */
+}
 /* rtl:raw:
 [type="tel"],
 [type="url"],
@@ -3812,6 +3838,9 @@ textarea.form-control-lg {
   flex-wrap: inherit;
   align-items: center;
   justify-content: space-between;
+  /* margin-top: 50px;
+  height: 100px;
+  margin-bottom: 50px; */
 }
 .navbar-brand {
   padding-top: var(--bs-navbar-brand-padding-y);
@@ -10987,10 +11016,19 @@ body {
   margin-right: 0.5rem;
 }
 
+/* .sb-topnav {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+} */
+
+
 .sb-topnav {
   padding-left: 0;
   height: 56px;
   z-index: 1039;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 .sb-topnav .navbar-brand {
   width: 225px;

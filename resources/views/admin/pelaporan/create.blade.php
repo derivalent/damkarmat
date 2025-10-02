@@ -539,8 +539,9 @@
                         <div class="form-group row mb-3">
                             <label for="kerugian" class="col-sm-2 col-form-label">Kerugian</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control" id="kerugian" name="kerugian"
-                                    value="{{ old('kerugian') }}">
+                                <input type="int" class="form-control" id="kerugian" name="kerugian"
+                                    value="{{ old('kerugian') }}" placeholder="Masukkan jumlah kerugian dalam nominal angka. Inputkan 0 jika tidak ada">
+                                {{-- <small class="text-muted">Masukkan jumlah kerugian dalam nominal angka. Inputkan 0 jika tidak ada</small> --}}
                             </div>
                         </div>
 
@@ -548,24 +549,27 @@
                         <div class="form-group row mb-3">
                             <label for="meninggal" class="col-sm-2 col-form-label">Meninggal</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control" id="meninggal" name="meninggal"
-                                    value="{{ old('meninggal') }}">
+                                <input type="int" class="form-control" id="meninggal" name="meninggal"
+                                    value="{{ old('meninggal') }}" placeholder="Masukkan jumlah korban meninggal dalam nominal angka. Inputkan 0 jika tidak ada">
+                                    {{-- <small class="text-muted">Masukkan jumlah korban meninggal dalam nominal angka. Inputkan 0 jika tidak ada</small> --}}
                             </div>
                         </div>
 
                         <div class="form-group row mb-3">
                             <label for="luka_berat" class="col-sm-2 col-form-label">Luka Berat</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control" id="luka_berat" name="luka_berat"
-                                    value="{{ old('luka_berat') }}">
+                                <input type="int" class="form-control" id="luka_berat" name="luka_berat"
+                                    value="{{ old('luka_berat') }}" placeholder="Masukkan jumlah korban luka berat dalam nominal angka. Inputkan 0 jika tidak ada">
+                                    {{-- <small class="text-muted">Masukkan jumlah korban luka berat dalam nominal angka. Inputkan 0 jika tidak ada</small> --}}
                             </div>
                         </div>
 
                         <div class="form-group row mb-3">
                             <label for="luka_ringan" class="col-sm-2 col-form-label">Luka Ringan</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control" id="luka_ringan" name="luka_ringan"
-                                    value="{{ old('luka_ringan') }}">
+                                <input type="int" class="form-control" id="luka_ringan" name="luka_ringan"
+                                    value="{{ old('luka_ringan') }}" placeholder="Masukkan jumlah korban luka ringan dalam nominal angka. Inputkan 0 jika tidak ada">
+                                {{-- <small class="text-muted">Masukkan jumlah korban luka ringan dalam nominal angka. Inputkan 0 jika tidak ada</small> --}}
                             </div>
                         </div>
 
@@ -622,8 +626,10 @@
                         <div class="form-group row mb-3">
                             <div class="text-center">
                                 <button type="submit" class="btn btn-primary">Simpan</button>
-                                <a href="{{ route('Pelaporan.button_perkejadian') }}"
-                                    class="btn btn-secondary">Kembali</a>
+                                {{-- <a href="{{ route('Pelaporan.button_perkejadian') }}"
+                                    class="btn btn-secondary">Kembali</a> --}}
+                                <a href="{{ route('Pelaporan.index') }}"
+                                class="btn btn-secondary">Kembali</a>
                             </div>
                         </div>
                     </form>

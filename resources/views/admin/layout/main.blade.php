@@ -20,7 +20,7 @@
     </head>
     <body class="sb-nav-fixed">
 
-        @include('admin.layout.header')
+        @include('admin.layout.header') 
 
         <div id="layoutSidenav">
 

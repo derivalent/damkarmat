@@ -235,7 +235,7 @@
 
 
     {{-- //padahal tadi siang bisa berita --}}
-    {{-- <script>
+    <script>
         // Data berita dari database
 
         var berita = @json($berita ?? []);
@@ -307,7 +307,7 @@
             displayCards(1); // Tampilkan halaman pertama
             displayPagination(); // Tampilkan pagination
         });
-    </script> --}}
+    </script>
 
 
     {{-- //ini tampilan grafik kejadian bulanan --}}

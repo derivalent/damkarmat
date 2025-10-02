@@ -65,7 +65,7 @@
                                 </div> --}}
 
                                     <div class="me-2 mb-2">
-                                        <a href="{{ route('Pelaporan.filterPrint') }}" class="btn btn-secondary btn-sm">
+                                        <a href="{{ route('Pelaporan.filterPrint_kebakaran') }}" class="btn btn-secondary btn-sm">
                                             <i class="fas fa-print"></i> Print
                                         </a>
                                     </div>
@@ -81,9 +81,17 @@
                     </div>
 
                     <div class="card-body">
-                        @if (session('success'))
+                        {{-- @if (session('success'))
                             <div class="alert alert-success">{{ session('success') }}</div>
+                        @endif --}}
+                        @if (session('success'))
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ session('success') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                            </div>
                         @endif
+
                         <table class="table table-striped table-bordered" id="datatablesSimple">
                             <thead>
                                 <tr>
@@ -100,7 +108,7 @@
                                 @foreach ($laporans as $laporan)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $laporan->kejadian }}</td>
+                                        <td>{{ $laporan->objek_kejadian }}</td>
                                         <td>{{ $laporan->jenis_kejadian }}</td>
                                         <td>{{ \Carbon\Carbon::parse($laporan->hari_kejadian)->translatedFormat('d F Y') }}
                                         </td>
@@ -137,6 +145,7 @@
                                         </td>
                                     </tr>
 
+                                    <!-- Modal for laporan details -->
                                     <div class="modal fade" id="laporanDetailModal-{{ $laporan->id }}" tabindex="-1"
                                         aria-labelledby="laporanDetailModalLabel-{{ $laporan->id }}" aria-hidden="true">
                                         <div class="modal-dialog modal-lg"> <!-- Make the modal larger -->
@@ -162,7 +171,7 @@
                                                                 </div>
                                                                 <div class="col-8">
                                                                     <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->kejadian }}</span>
+                                                                        &nbsp;{{ $laporan->objek_kejadian }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
@@ -218,11 +227,24 @@
                                                             <div class="row mb-2">
                                                                 <div class="col-4">
                                                                     <span class="detail-label"
-                                                                        style="font-weight: bold;">Selesai</span>
+                                                                        style="font-weight: bold;">Penanganan</span>
+                                                                </div>
+                                                                <div class="col-8">
+                                                                    {{-- <span class="detail-value">:
+                                                                        &nbsp;{{ $laporan->penanganan }}</span> --}}
+                                                                    <span class="detail-value">:
+                                                                        &nbsp;{{ \Carbon\Carbon::parse($laporan->penanganan)->format('H:i') }}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-2">
+                                                                <div class="col-4">
+                                                                    <span class="detail-label"
+                                                                        style="font-weight: bold;">Respon Time</span>
                                                                 </div>
                                                                 <div class="col-8">
                                                                     <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->selesai }}</span>
+                                                                        &nbsp;{{ \Carbon\Carbon::parse($laporan->respon_time)->format('H:s') }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
@@ -243,6 +265,35 @@
                                                                 <div class="col-8">
                                                                     <span class="detail-value">:
                                                                         &nbsp;{{ $laporan->pelapor }}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-2">
+                                                                <div class="col-4">
+                                                                    <span class="detail-label"
+                                                                        style="font-weight: bold;">Jenis Kelamin
+                                                                        Pelapor</span>
+                                                                </div>
+                                                                <div class="col-8">
+                                                                    <span class="detail-value">:
+                                                                        &nbsp;{{ $laporan->jenis_kelamin }}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-2">
+                                                                <div class="col-4">
+                                                                    <span class="detail-label"
+                                                                        style="font-weight: bold;">Data Diri (NIK
+                                                                        Pelapor)</span>
+                                                                </div>
+                                                                <div class="col-8">
+                                                                    {{-- @if ($laporan->data_diri)
+                                                                    <img src="{{ asset('storage/' . $laporan->data_diri) }}"
+                                                                        alt="Data Diri" class="img-fluid"
+                                                                        style="max-height: 200px; width: auto;">
+                                                                @else
+                                                                    <span class="detail-value">: &nbsp;Tidak ada data diri tersedia</span>
+                                                                @endif --}}
+                                                                    <span class="detail-value">:
+                                                                        &nbsp;{{ $laporan->NIK }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
@@ -278,11 +329,32 @@
                                                             <div class="row mb-2">
                                                                 <div class="col-4">
                                                                     <span class="detail-label"
-                                                                        style="font-weight: bold;">Korban</span>
+                                                                        style="font-weight: bold;">Korban Meninggal</span>
                                                                 </div>
                                                                 <div class="col-8">
                                                                     <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->korban }}</span>
+                                                                        &nbsp;{{ $laporan->meninggal }}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-2">
+                                                                <div class="col-4">
+                                                                    <span class="detail-label"
+                                                                        style="font-weight: bold;">Korban Luka Berat</span>
+                                                                </div>
+                                                                <div class="col-8">
+                                                                    <span class="detail-value">:
+                                                                        &nbsp;{{ $laporan->luka_berat }}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row mb-2">
+                                                                <div class="col-4">
+                                                                    <span class="detail-label"
+                                                                        style="font-weight: bold;">Korban Luka
+                                                                        Ringan</span>
+                                                                </div>
+                                                                <div class="col-8">
+                                                                    <span class="detail-value">:
+                                                                        &nbsp;{{ $laporan->luka_ringan }}</span>
                                                                 </div>
                                                             </div>
                                                             <div class="row mb-2">
@@ -339,24 +411,7 @@
                                                             </div>
 
                                                             <!-- Display Data Diri Image -->
-                                                            <div class="row mb-2">
-                                                                <div class="col-4">
-                                                                    <span class="detail-label"
-                                                                        style="font-weight: bold;">Data Diri</span>
-                                                                </div>
-                                                                <div class="col-8">
-                                                                    {{-- @if ($laporan->data_diri)
-                                                                        <img src="{{ asset('storage/' . $laporan->data_diri) }}"
-                                                                            alt="Data Diri" class="img-fluid"
-                                                                            style="max-height: 200px; width: auto;">
-                                                                    @else
-                                                                        <span class="detail-value">: &nbsp;Tidak ada data
-                                                                            diri tersedia</span>
-                                                                    @endif --}}
-                                                                    <span class="detail-value">:
-                                                                        &nbsp;{{ $laporan->data_diri }}</span>
-                                                                </div>
-                                                            </div>
+
 
                                                             <!-- Add more detail items as needed -->
                                                         </div>
